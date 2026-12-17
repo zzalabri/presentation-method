@@ -18,7 +18,9 @@ You need a ChatGPT account with access to the Canva plugin, a Canva account that
 
 **[Download Presentation-Method.txt](Presentation-Method.txt?raw=true)**. If the text opens in your browser, save it as `Presentation-Method.txt` or use GitHub’s download button. Attach it alongside your report or the [fictional library memo in Arabic](examples/library.docx?raw=true). ChatGPT reads the Arabic instructions and can produce your slides in English.
 
-Copy this message. Add your audience, goal and speaking time if you know them.
+The method file includes the [original operating prompt](35_V1.2.1_OPERATING_SOURCE_REVIEW.md), which guides ChatGPT through selecting content, designing slides and reviewing the deck. You can open the link to read the full instructions in Arabic.
+
+**Copy only the activation prompt below** to ask ChatGPT to apply the method to your document. Add your audience, goal and speaking time if you know them.
 
 ```text
 Use Presentation-Method.txt as your working instructions. Use only the other attachment for slide content.
