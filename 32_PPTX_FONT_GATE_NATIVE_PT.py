@@ -119,6 +119,18 @@ def element_report(slide, shape_id, shape_name, container_type, text_parts,
 def parse_slide(z, path, number, width_in, minimum, ref_width):
     doc = ET.fromstring(z.read(path))
     shape_reports = []
+    layout_review = []
+    for index, paragraph in enumerate(doc.findall('.//a:p', NS), 1):
+        text = ''.join(node.text or '' for node in paragraph.findall('.//a:t', NS))
+        if not re.search(r'[ء-ي]', text):
+            continue
+        props = paragraph.find('a:pPr', NS)
+        attrs = props.attrib if props is not None else {}
+        direction = attrs.get('rtl')
+        alignment = attrs.get('algn')
+        if direction not in ('1', 'true', 'on') or alignment != 'r':
+            layout_review.append({'paragraph': index, 'rtl': direction, 'alignment': alignment,
+                                  'check': 'Review Arabic direction and alignment, including inherited styles'})
     for shape_type, container_type in [('sp', 'shape'), ('cxnSp', 'connector')]:
         for shape in doc.findall(f'.//p:{shape_type}', NS):
             body = shape.find('p:txBody', NS)
@@ -129,6 +141,16 @@ def parse_slide(z, path, number, width_in, minimum, ref_width):
             shape_id = c.get('id') if c is not None else None
             shape_name = c.get('name') if c is not None else None
             parts, runs = text_body_runs(body, width_in, minimum, ref_width)
+            extent = shape.find('p:spPr/a:xfrm/a:ext', NS)
+            if extent is not None and runs:
+                height = int(extent.get('cy', '0')) * 72 / EMU_PER_INCH
+                line_heights = {}
+                for run in runs:
+                    paragraph = run['paragraph_index']
+                    line_heights[paragraph] = max(line_heights.get(paragraph, 0), run.get('native_pt', 0))
+                if 0 < height < sum(line_heights.values()):
+                    layout_review.append({'shape_id': shape_id, 'check': 'Possible vertical overflow',
+                                          'height_pt': round(height, 2)})
             report = element_report(number, shape_id, shape_name, container_type,
                                     parts, runs)
             if report is not None:
@@ -171,7 +193,7 @@ def parse_slide(z, path, number, width_in, minimum, ref_width):
             'failed_shapes': fail, 'unverified_shapes': unresolved,
             'failures': [x for x in shape_reports if x['status'] == 'FAIL'],
             'unverified': [x for x in shape_reports if x['status'] == 'UNVERIFIED'],
-            'all_text_elements': shape_reports}
+            'layout_review': layout_review, 'all_text_elements': shape_reports}
 
 
 def scan(path, minimum, ref_width):
@@ -225,12 +247,12 @@ def main():
     except Exception as exc:
         print(json.dumps({'result': 'BLOCKER', 'error': str(exc)}, ensure_ascii=False), file=sys.stderr)
         return 2
-    data = json.dumps(report, ensure_ascii=False, indent=2)
     if args.output:
+        data = json.dumps(report, ensure_ascii=False, indent=2)
         with open(args.output, 'w', encoding='utf-8') as f:
             f.write(data + '\n')
     else:
-        print(data)
+        print(json.dumps(report, ensure_ascii=True, indent=2))
     print(f"Font gate: {report['result']}; {report['failed_shapes']} failed of {report['native_text_shapes']} native text shapes, {report['unverified_shapes']} unverified; failed slides {report['failed_slide_numbers']}", file=sys.stderr)
     return 0 if report['result'] == 'PASS_FONT_METADATA' else 1
 

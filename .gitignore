@@ -1,0 +1,7 @@
+desktop.ini
+.env*
+__pycache__/
+*.pyc
+pass.json
+revise.json
+DECK_STATE.md
