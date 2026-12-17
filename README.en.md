@@ -1,24 +1,54 @@
-# Presentation Method
+# Turn a report into a PowerPoint presentation with ChatGPT and Canva
 
-[العربية](README.md) · [MIT license](LICENSE) · [Contributing](CONTRIBUTING.md)
+[العربية](README.md) · [Try a worked example](examples/README.md#english) · [Troubleshooting](FAQ.md#english)
 
-Presentation Method helps authors turn Arabic research into slides and check the exported PowerPoint file. The Python checker reads editable text in shapes and tables directly from the PPTX archive. It runs offline with Python 3.10+ and the standard library.
+You have ten minutes to present a long report. Which findings deserve a slide? Attach your document and tell ChatGPT who will be listening and what decision they need to make. Presentation Method guides ChatGPT through selecting evidence, checking the numbers and designing slides in Canva.
 
-## Try the checker
+**Review three slides before committing to a design.** Once you approve the sample, ChatGPT completes the deck and shares an editable Canva link. You download the PowerPoint file yourself.
 
-Download and extract the repository. From its root, run each command separately.
+## 1. Connect Canva to ChatGPT
 
-```sh
-python 32_PPTX_FONT_GATE_NATIVE_PT.py examples/font-check.pptx --minimum 18 --output pass.json
-python 32_PPTX_FONT_GATE_NATIVE_PT.py examples/font-check.pptx --minimum 22 --output revise.json
+You need a ChatGPT account with access to the Canva plugin, a Canva account that supports presentation creation and PowerPoint export, and a Word (.docx) or PDF document.
+
+1. In ChatGPT, open **Settings → Plugins** and search for **Canva**.
+2. Select **Install plugin** if shown, then **Connect**. Sign in to the Canva account where you want to save the deck. Review and authorize the requested permissions.
+3. Start a new chat. Type `@Canva` and select Canva from the suggestions, or select it from the **+** menu. Check that Canva is available in this chat. [OpenAI connection guide](https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt)
+
+## 2. Attach two files and send this prompt
+
+**[Download Presentation-Method.txt](Presentation-Method.txt?raw=true)**. If the text opens in your browser, save it as `Presentation-Method.txt` or use GitHub’s download button. Attach it alongside your report or the [fictional library memo in Arabic](examples/library.docx?raw=true). ChatGPT reads the Arabic instructions and can produce your slides in English.
+
+Copy this message. Add your audience, goal and speaking time if you know them.
+
+```text
+Use Presentation-Method.txt as your working instructions. Use only the other attachment for slide content.
+First check that you can read both files and create, save and review a Canva presentation.
+If anything is missing, tell me how to fix it. Ask for any missing presentation details in one message.
+Prepare an English presentation for my audience. Check the numbers and conclusions against the source.
+Create three actual sample slides in Canva so I can review the style and content. Pause for my approval.
+After approval, complete and review the deck, then send the editable Canva link so I can export it to PowerPoint.
 ```
 
-The [sample deck](examples/font-check.pptx) contains three 36 pt titles and three 20 pt lines. The first command returns 0 and PASS_FONT_METADATA. The second intentionally returns 1 and REVISE on slides 1, 2 and 3. Unresolved measurements return 1 with UNVERIFIED when there are no failures. Input errors return 2. Treat reports as private because they contain slide text.
+For the library example, add “I have three minutes to help the library committee decide whether to extend opening hours. Make five slides.”
 
-Inspect each slide's layout_review for Arabic paragraphs without explicit right alignment or RTL direction and possible vertical overflow. The height estimate sums the largest measured font size per paragraph. Inherited styles, wrapping, auto-fit and intentional centering need visual review. Layout warnings are advisory. Check charts and images in PowerPoint.
+## 3. Review the three slides
 
-## Try the research workflow
+Open the preview. Can you read the text comfortably? Does each headline reflect the evidence? Check the figures against your report. Here are three replies you can use.
 
-Attach the [fictional library memo](examples/library.docx) to a session with Canva access and provide the repository URL. Start with the [reading index](reading/INDEX.md). Ask for three Arabic slides covering the decision, evidence and recommendation. Review the sample before approval.
+| Goal | Message to send |
+|---|---|
+| Adjust the design | Make the numbers bigger, shorten the text and show me the revised sample. |
+| Correct a claim | Show that visits rose during the trial and explain why the cause is uncertain. |
+| Finish the deck | I approve the sample. Complete the remaining slides in the same style, review the deck and send the Canva link. |
 
-Visits rose from 800 to 1,000, a 25% increase. A reading week coincided with longer hours. The memo recommends counting evening visits separately for another month. Confirm that the slides preserve this uncertainty. Export from Canva, substitute your PPTX path in the first command, then inspect the file in PowerPoint and record the outcome using the [state template](41_DECK_STATE_TEMPLATE.md).
+## 4. Export and review in PowerPoint
+
+Open the Canva link. Check the slide count and order, then make any final edits.
+
+**Share → Download → File type → Microsoft PowerPoint (.pptx)**
+
+Select **All pages**, then **Download**. Open the file in PowerPoint and run the slide show. Check fonts, line endings, numbers and text direction. If something shifted, upload the file in the same chat and identify the slide and issue. Download the revised version from Canva after the correction.
+
+---
+
+[FAQ](FAQ.md#english) · [Technical guide](TECHNICAL.md) · [Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [MIT license](LICENSE)
